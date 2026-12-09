@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridFlow — Pathfinding Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>GridFlow</h1>
+    </div>
+
+    <div class="controls">
+      <label class="control-group">
+        <span>Algorithm</span>
+        <select id="algorithmSelect">
+          <option value="bfs">BFS (Shortest Unweighted)</option>
+          <option value="dijkstra">Dijkstra (Weighted / Cost)</option>
+          <option value="dfs">DFS (Depth-First)</option>
+        </select>
+      </label>
+
+      <label class="control-group">
+        <span>Brush</span>
+        <select id="brushSelect">
+          <option value="wall">Draw Wall</option>
+          <option value="erase">Erase Wall</option>
+          <option value="start">Move Start</option>
+          <option value="target">Move Target</option>
+        </select>
+      </label>
+
+      <label class="control-group">
+        <span>Speed</span>
+        <select id="speedSelect">
+          <option value="45">Slow</option>
+          <option value="18" selected>Medium</option>
+          <option value="5">Fast</option>
+        </select>
+      </label>
+
+      <button id="visualizeBtn" class="btn btn-primary" type="button">Visualize</button>
+      <button id="clearPathBtn" class="btn btn-ghost" type="button">Clear Path</button>
+      <button id="clearBoardBtn" class="btn btn-ghost" type="button">Clear Board</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="meta-bar">
+      <div class="legend">
+        <span class="legend-item"><i class="swatch start"></i>Start</span>
+        <span class="legend-item"><i class="swatch target"></i>Target</span>
+        <span class="legend-item"><i class="swatch wall"></i>Wall</span>
+        <span class="legend-item"><i class="swatch visited"></i>Visited</span>
+        <span class="legend-item"><i class="swatch path"></i>Shortest Path</span>
+      </div>
+      <div class="stats">
+        <span>Visited: <strong id="visitedCount">0</strong></span>
+        <span>Path Length: <strong id="pathCount">0</strong></span>
+      </div>
+    </div>
+
+    <div id="grid" class="grid" aria-label="Pathfinding Grid"></div>
+    <p id="statusText" class="status-text">Drag on the grid to paint walls, then click Visualize.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
